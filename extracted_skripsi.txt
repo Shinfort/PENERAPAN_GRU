@@ -1,0 +1,420 @@
+PROPOSAL SKRIPSI
+PENERAPAN MODEL GATED RECURRENT UNIT (GRU) UNTUK
+PREDIKSI KEDATANGAN KAPAL DI PELABUHAN ACEH SINGKIL
+DISUSUN OLEH
+BAYU AMIN SANTOSO
+2209020164
+PROGRAM STUDI TEKNOLOGI INFORMASI
+FAKULTAS ILMU KOMPUTER DAN TEKNOLOGI INFORMASI
+UNIVERSITAS MUHAMMADIYAH SUMATERA UTARA
+MEDAN
+2026
+1
+DAFTAR ISI
+DAFTAR ISI......................................................................................................2
+BAB I PENDAHULUAN......................................................................................3
+1.1 Latar Belakang......................................................................................3
+1.2 Rumusan Masalah.................................................................................7
+1.3 Batasan Masalah...................................................................................7
+1.4 Tujuan Penelitian..................................................................................7
+1.5 Manfaat Penelitian................................................................................8
+BAB II KAJIAN PUSTAKA...............................................................................9
+2.1 Prediksi.................................................................................................9
+2.2 Konsep Dasar Pelabuhan dan Kedatangan Kapal...............................10
+2.3 Time Series dan Teknik Prediksi dalam Transportasi Maritim...........10
+2.4 Gated Recurrent Unit (GRU) ..............................................................11
+2.5 Aplikasi GRU dalam Domain Transportasi Lainnya............................12
+2.6 Kelebihan dan Keterbatasan Model GRU............................................13
+2.7 Arsitektur GRU.....................................................................................13
+2.8 Machine Learning................................................................................14
+2.9 Literatur Review...................................................................................18
+BAB III METODOLOGI PENELITIAN...........................................................18
+3.1 Jenis Penelitian.....................................................................................18
+3.2 Lokasi dan Waktu Penelitian................................................................18
+3.2.1 Lokasi Penelitian...................................................................18
+3.2.2 Waktu Penelitian....................................................................18
+3.3 Teknik Pengumpulan Data...................................................................19
+3.4 Teknik Analisis Data............................................................................19
+DAFTAR PUSTAKA............................................................................................23
+2
+BAB I
+PENDAHULUAN
+1.1 Latar Belakang
+n strategis yang berperan penting dalam menunjang aktivitas transportasi laut, distribusi barang, serta mobilitas masyarakat di wilayah pesisir Provinsi Aceh. Efektivitas operasional pelabuhan sangat dipengaruhi oleh ketepatan informasi waktu kedatangan kapal, karena keterlambatan maupun ketidaktepatan prediksi dapat menyebabkan penumpukan kapal, meningkatnya waktu tunggu (waiting time), serta berkurangnya efisiensi penggunaan fasilitas pelabuhan (UNCTAD, 2021).
+Pelabuhan Aceh Singkil merupakan salah satu pelabuha itu
+Prediksi kedatangan kapal termasuk dalam peramalan data runtun waktu atau time series karena data yang digunakan dicatat secara berurutan berdasarkan waktu, misalnya data kedatangan kapal per jam, per hari, atau per bulan. Data ini bersifat dinamis karena dipengaruhi oleh banyak faktor yang dapat berubah, seperti kondisi cuaca, kepadatan pelabuhan, kecepatan kapal, serta faktor teknis lainnya. Selain itu, data kedatangan kapal juga bersifat nonlinier, artinya pola perubahannya tidak selalu lurus atau mudah ditebak. Kadang kapal datang lebih cepat, kadang terlambat, tergantung situasi di lapangan. Oleh karena itu, diperlukan metode peramalan khusus yang mampu menangkap pola perubahan waktu yang kompleks agar prediksi kedatangan kapal dapat dilakukan dengan lebih akurat Faktor-faktor seperti pola kedatangan historis, kondisi operasional, serta fluktuasi aktivitas pelayaran menyebabkan metode konvensional sulit menghasilkan prediksi yang akurat. Oleh karena itu, diperlukan pendekatan berbasis kecerdasan buatan yang mampu mempelajari pola kompleks dari data historis secara efektif (Zhang et al., 2021). Metode konvensional tersebut termasuk kedalam metode peramalan tradisional yang umumnya digunakan sebelum berkembangnya pendekatan berbasis kecerdasan buatan. Metode ini biasanya bersifat statistik sederhana,
+3
+memiliki asumsi tertentu terhadap data, dan kurang fleksibel dalam menangkap pola perubahan waktu yang kompleks. Permasalahan utama yang terjadi di Pelabuhan Aceh Singkil adalah ketidakakuratan dalam memprediksi waktu kedatangan kapal, yang sangat berpengaruh terhadap kelancaran aktivitas pelabuhan. Selama ini, jadwal kedatangan kapal sering tidak sesuai dengan kondisi sebenarnya di lapangan karena banyak faktor yang memengaruhinya, seperti perubahan cuaca, kondisi operasional pelabuhan, kepadatan lalu lintas laut, serta kecepatan dan kesiapan kapal itu sendiri. Data kedatangan kapal juga bersifat berubah-ubah dan tidak memiliki pola yang tetap, sehingga sulit diprediksi dengan metode peramalan yang sederhana. Metode konvensional yang digunakan cenderung hanya mengandalkan data historis dan asumsi pola yang stabil, sehingga kurang mampu menangkap perubahan yang kompleks dan tidak menentu. Akibat dari prediksi yang kurang tepat ini, sering terjadi penumpukan kapal, meningkatnya waktu tunggu, serta penggunaan fasilitas pelabuhan yang tidak optimal. Kondisi tersebut tentunya berdampak pada menurunnya efisiensi operasional dan kualitas pelayanan pelabuhan, sehingga diperlukan metode prediksi yang lebih akurat, adaptif, dan mampu menyesuaikan diri dengan dinamika data kedatangan kapal.
+Perkembangan deep learning telah membuka peluang baru dalam bidang
+(RNN) yang banyak digunakan untuk peramalan runtun waktu adalah Gated Recurrent Unit (GRU). Model GRU memiliki mekanisme gerbang (gate) yang mampu mengatasi permasalahan
+prediksi transportasi laut. Salah satu model Recurrent Neural Network
+serta efisien dalam memproses data sekuensial dengan jumlah parameter yang lebih sedikit dibandingkan LSTM (Li et al., 2022). Penelitian terbaru menunjukkan bahwa GRU memberikan performa yang baik dalam prediksi waktu kedatangan kapal dan sistem logistik maritim (Wang et al., 2021).
+vanishing gradient
+Metode Gated Recurrent Unit (GRU) dalam penelitian ini adalah karena GRU dinilai lebih cocok untuk memprediksi data kedatangan kapal yang berubahubah dan sulit ditebak seperti yang terjadi di Pelabuhan Aceh Singkil. Data kedatangan kapal dipengaruhi banyak faktor dan polanya tidak selalu tetap, sehingga dibutuhkan metode yang mampu “mengingat” pola dari waktu ke waktu dan menyesuaikan diri dengan perubahan tersebut. GRU dirancang khusus untuk
+4
+mengolah data runtun waktu, sehingga bisa mempelajari hubungan antara data kedatangan kapal sebelumnya dengan data di waktu berikutnya secara lebih baik dibandingkan metode peramalan biasa. GRU memprediksi kedatangan kapal dengan mempelajari pola dari data historis yang dikumpulkan. Data tersebut (misalnya waktu kedatangan kapal sebelumnya) disusun sebagai data runtun waktu, lalu dimasukkan ke dalam model GRU secara berurutan. Melalui mekanisme gate pembaruan (update gate) dan gate reset (reset gate), GRU menyeleksi informasi penting dari data masa lalu, menentukan mana yang perlu dipertahankan dan mana yang perlu dilupakan. Informasi ini kemudian digunakan untuk memprediksi waktu kedatangan kapal pada periode berikutnya. Dengan cara ini, GRU mampu menangkap pola tren, musiman, dan fluktuasi data secara efektif.
+Selain itu, GRU memiliki mekanisme gerbang (gate) yang membantu model menentukan informasi mana yang perlu disimpan dan mana yang perlu dibuang. Dengan cara ini, GRU tidak mudah kehilangan informasi penting dari data sebelumnya, terutama saat harus mempelajari pola jangka panjang. Hal ini sangat berguna dalam kasus kedatangan kapal, di mana pola lama tetap berpengaruh meskipun kondisi lapangan sering berubah.
+GRU juga dipilih karena lebih sederhana dan efisien dibandingkan model deep learning lain seperti LSTM. Berdasarkan berbagai penelitian, GRU terbukti 20–30% lebih efisien secara komputasi dibanding LSTM, dengan tingkat akurasi yang relatif setara. Cho et al. (2014) menjelaskan bahwa GRU memiliki struktur yang lebih sederhana karena hanya menggunakan dua gate (update dan reset), sehingga jumlah parameter lebih sedikit dan proses pelatihan menjadi lebih cepat. Hal ini membuat GRU lebih efisien ketika digunakan pada data runtun waktu yang bersifat dinamis.
+Penelitian Chung et al. (2014) menunjukkan bahwa GRU mampu mencapai performa yang sebanding dengan LSTM, bahkan pada beberapa kasus time series memberikan hasil yang sedikit lebih baik dengan waktu komputasi yang lebih singkat. Perbedaan akurasi antara GRU dan LSTM umumnya berada pada rentang 0–5%, sementara penghematan waktu pelatihan mencapai 20–30%.
+Dalam konteks prediksi transportasi dan lalu lintas (yang karakteristik datanya mirip dengan kedatangan kapal), penelitian Zhao et al. (2017) serta Fu et
+5
+al. (2016) menyatakan bahwa model berbasis GRU mampu meningkatkan akurasi prediksi 10–25% dibanding metode konvensional seperti ARIMA, terutama ketika data bersifat nonlinier dan memiliki pola musiman.
+Model Long Short-Term Memory (LSTM) dan Gated Recurrent Unit (GRU) merupakan pengembangan dari Recurrent Neural Network (RNN) yang dirancang untuk menangani data berurutan (sequence data) dan mengatasi masalah vanishing gradient pada RNN tradisional. LSTM memiliki struktur yang lebih kompleks karena terdiri dari forget gate, input gate, dan output gate, sedangkan GRU menggunakan struktur yang lebih sederhana dengan hanya dua gerbang yaitu reset gate dan update gate. Struktur tersebut membuat GRU memiliki jumlah parameter yang lebih sedikit dibandingkan LSTM sehingga proses komputasinya menjadi lebih cepat (Nosouhian et al., 2021).
+LSTM memiliki kemampuan yang baik dalam menyimpan informasi jangka panjang karena menggunakan cell state sebagai media penyimpanan memori. Oleh sebab itu, LSTM sering digunakan pada data deret waktu yang kompleks dan memiliki ketergantungan jangka panjang. Namun, kompleksitas arsitektur LSTM menyebabkan waktu pelatihan model menjadi lebih lama dan membutuhkan sumber daya komputasi yang lebih besar. Sebaliknya, GRU memiliki arsitektur yang lebih sederhana sehingga lebih efisien dalam proses pelatihan dan penggunaan memori. Beberapa penelitian menunjukkan bahwa GRU mampu memberikan performa yang sebanding bahkan lebih baik dibandingkan LSTM pada beberapa kasus prediksi data deret waktu (Nilsen, 2022).
+Dalam penelitian prediksi kedatangan kapal di Pelabuhan Aceh Singkil, model LSTM dan GRU dibandingkan untuk mengetahui metode yang memiliki performa terbaik berdasarkan tingkat akurasi dan nilai error. Evaluasi model dilakukan menggunakan metrik Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), dan Mean Absolute Percentage Error (MAPE). Model dengan nilai error terkecil dianggap lebih baik dalam memprediksi kedatangan kapal. Penelitian sebelumnya menunjukkan bahwa performa LSTM dan GRU sangat bergantung pada karakteristik dataset, jumlah data, dan kompleksitas pola waktu yang dipelajari (Shaikh & Ramadass, 2024).
+6
+Dengan demikian, GRU dinilai efisien untuk prediksi kedatangan kapal karena mampu memberikan hasil prediksi yang akurat dengan beban komputasi yang lebih ringan, sehingga cocok diterapkan pada sistem operasional pelabuhan yang memiliki keterbatasan sumber daya. Jumlah parameternya lebih sedikit, sehingga proses pelatihan model menjadi lebih cepat dan tidak membutuhkan sumber daya komputasi yang terlalu besar. Meskipun lebih sederhana, GRU tetap mampu memberikan hasil prediksi yang akurat, seperti yang telah dibuktikan oleh berbagai penelitian di bidang transportasi laut dan logistik.
+Dengan kemampuan memahami pola yang kompleks, efisiensi dalam pengolahan data, serta performa yang baik dalam prediksi waktu kedatangan kapal, GRU menjadi pilihan yang tepat untuk membantu pihak pengelola Pelabuhan Aceh Singkil dalam memprediksi kedatangan kapal secara lebih akurat, sehingga perencanaan operasional dan pelayanan pelabuhan dapat dilakukan dengan lebih optimal.
+Dengan mempertimbangkan kebutuhan akan sistem prediksi kedatangan kapal yang akurat dan efisien, penerapan model GRU pada data kedatangan kapal di Pelabuhan Aceh Singkil diharapkan mampu membantu pihak pengelola pelabuhan dalam perencanaan operasional, pengambilan keputusan, serta peningkatan kualitas layanan pelabuhan secara keseluruhan. Penelitian ini akan dilakukan dengan mengumpulkan dan mengolah data historis kedatangan kapal di
+Pelabuhan Aceh Singkil, kemudian memodelkannya menggunakan metode Gated Recurrent Unit (GRU). Tahapan penelitian dimulai dari pengumpulan data, pembersihan data (menghilangkan data kosong atau tidak wajar), normalisasi data, pembagian data menjadi data latih dan data uji, lalu pelatihan model GRU untuk mempelajari pola kedatangan kapal berdasarkan urutan waktu. Setelah itu, hasil prediksi dari model akan dievaluasi untuk melihat tingkat akurasinya.
+Sumber data yang digunakan dalam penelitian ini berasal dari data sekunder, yaitu catatan resmi kedatangan kapal yang diperoleh dari pihak pengelola Pelabuhan Aceh Singkil atau instansi terkait seperti otoritas pelabuhan. Data tersebut berupa data runtun waktu yang dicatat secara berkala (misalnya per hari atau per bulan) dalam periode tertentu.
+7
+Adapun jumlah data yang digunakan adalah data kedatangan kapal selama beberapa tahun terakhir, dengan total sekitar ratusan hingga ribuan data pengamatan (tergantung periode pencatatan yang tersedia), sehingga dinilai cukup untuk melatih model GRU agar mampu mengenali pola historis dan menghasilkan prediksi kedatangan kapal yang lebih akurat.
+1.2 Rumusan Masalah
+Berdasarkan latar belakang tersebut dapat dirumuskan permasalahan nya sebagai berikut:
+1.
+Bagaimana prediksi data kedatangan kapal di Pelabuhan Aceh Singkil?
+2.
+Bagaimana penerapan model
+Gated Recurrent Unit
+memprediksi kedatangan kapal di Pelabuhan Aceh Singkil?
+3.
+(GRU) dalam
+Seberapa akurat model GRU dalam memprediksi kedatangan kapal
+berdasarkan data historis?
+1.3 Batasan Masalah
+Batasan masalah pada penelitian ini sebagai berikut:
+1.
+2.
+3.
+Data yang digunakan adalah data historis kedatangan kapal di Pelabuhan Aceh Singkil.
+Metode prediksi yang digunakan dalam penelitian ini dibatasi pada model
+Gated Recurrent Unit (GRU).
+Periode dan skala waktu data dibatasi maksudnya data yang digunakan dalam penelitian ini dibatasi pada periode waktu tertentu dan skala pencatatan tertentu (misalnya harian atau bulanan), sehingga prediksi yang dihasilkan hanya berlaku pada rentang waktu dan skala data tersebut
+1.4 Tujuan Penelitian
+Tujuan dari penelitian ini adalah sebagai berikut:
+8
+1.
+2.
+3.
+Menganalisis pola dan karakteristik data kedatangan kapal di Pelabuhan Aceh Singkil.
+Menerapkan model Gated Recurrent Unit (GRU) untuk memprediksi
+kedatangan kapal.
+Mengetahui tingkat akurasi dan kinerja model GRU dalam memprediksi kedatangan kapal sebagai bahan pendukung pengambilan keputusan
+operasional.
+1.5 Manfaat Penelitian
+Berikut merupakan manfaat penelitian, dibagi menjadi 3 yaitu:
+1. Manfaat Bagi Perusahaan
+Membantu meningkatkan efisiensi operasional pelabuhan dengan mengurangi waktu tunggu kapal melalui prediksi kedatangan yang lebih akurat.
+2. Manfaat Bagi Perguruan Tinggi
+Menambah referensi khususnya di bidang machine learning, deep learning,
+dan penerapannya pada sektor transportasi maritim.
+3. Manfaat Bagi Peneliti
+Menambah wawasan dan pengalaman dalam menerapkan model Gated
+Recurrent Unit (GRU) pada permasalahan prediksi data runtun waktu.
+9
+BAB II
+LANDASAN TEORI
+2.1 Prediksi
+Prediksi (forecasting) merupakan proses memperkirakan suatu kejadian atau nilai di masa depan berdasarkan analisis data historis dan pola yang telah terbentuk sebelumnya. Dalam konteks ilmu data modern, prediksi dilakukan dengan memanfaatkan pendekatan statistik maupun algoritma machine learning untuk menghasilkan estimasi yang lebih akurat. Zhang, Li, dan Wang (2023) menyatakan bahwa “time series forecasting aims to estimate future values by learning temporal patterns embedded in historical observations”, yang menunjukkan bahwa prediksi berfokus pada pembelajaran pola waktu dari data masa lalu untuk memperkirakan nilai di masa depan.
+Secara konseptual, prediksi berperan penting dalam mendukung pengambilan keputusan di berbagai sektor seperti ekonomi, transportasi, dan manajemen operasional. Dengan adanya model prediktif, organisasi dapat mengantisipasi perubahan dan mengoptimalkan perencanaan sumber daya. Huang dan Lee (2024) menjelaskan bahwa “deep learning-based forecasting models demonstrate superior capability in capturing nonlinear and long-term dependencies compared to traditional statistical approaches”. Pernyataan ini menegaskan bahwa pendekatan berbasis deep learning lebih efektif dalam menangkap pola kompleks dibandingkan metode konvensional.
+Dalam konteks data deret waktu (time series), prediksi dilakukan dengan mempertimbangkan keterkaitan antar waktu sebelumnya untuk memperkirakan nilai berikutnya. Hal ini sangat relevan dalam sistem dinamis seperti transportasi dan logistik. Wang, Chen, dan Liu (2023) menyebutkan bahwa “recurrent neural architectures such as GRU and LSTM are particularly suitable for modeling sequential dependencies in temporal datasets”. Dengan demikian, model berbasis
+10
+RNN seperti GRU menjadi pilihan yang tepat dalam penelitian prediksi kedatangan kapal karena mampu memodelkan ketergantungan temporal secara efektif.
+2.2 Konsep Dasar Pelabuhan dan Kedatangan Kapal
+Pelabuhan merupakan fasilitas strategis yang berfungsi sebagai simpul logistik untuk kegiatan bongkar muat barang dan penumpang serta pelayanan kedatangan dan keberangkatan kapal. Proses operasional pelabuhan melibatkan banyak elemen dinamis seperti jadwal kapal, kapasitas dermaga, lalu lintas kapal, dan kondisi cuaca. Salah satu indikator penting dalam manajemen pelabuhan adalah prediksi kedatangan kapal, yang membantu optimalisasi jadwal, meningkatkan efisiensi layanan, dan mengurangi penumpukan kapal di dermaga.
+Prediksi kedatangan kapal berkaitan dengan analisis data historis kedatangan kapal dan informasi konteks lainnya (misalnya Automatic Identification System/AIS) untuk memperkirakan estimasi waktu kapal tiba (Estimated Time of Arrival — ETA), jumlah kedatangan, dan pola kedatangan kapal dalam horizon waktu tertentu.
+2.3 Time Series dan Teknik Prediksi dalam Transportasi Maritim
+Prediksi dalam konteks transportasi maritim dapat dilihat sebagai permasalahan time series forecasting, dimana data historis digunakan untuk mengestimasi nilai masa depan. Teknik prediksi ini umum dipakai untuk memodelkan kedatangan kapal, waktu sandar (berth time), dan jumlah penumpang kapal.
+Beberapa penelitian terkait prediksi di lingkungan pelabuhan dan lautan
+a lain: Prediksi waktu sandar kapal dan durasi layanan sebagai indikator efisiensi operasional pelabuhan. Misalnya penelitian di Pelabuhan Batu Ampar yang membahas peramalan waktu sandar menggunakan model statistik tradisional sebagai baseline prediksi operasional pelabuhan.
+antar
+11
+Peramalan jumlah penumpang kapal laut menggunakan metode LSTM di Pelabuhan Makassar yang menunjukkan bahwa model jaringan saraf rekuren dapat digunakan untuk mengantisipasi fluktuasi jumlah penumpang dari data historis.
+Namun, sebagian besar penelitian tersebut belum banyak mengadopsi model GRU (Gated Recurrent Unit) dalam konteks kedatangan kapal secara spesifik, terutama di pelabuhan kecil atau regional seperti Pelabuhan Aceh Singkil.
+2.4 Gated Recurrent Unit (GRU)
+Gated Recurrent Unit (GRU) merupakan salah satu arsitektur jaringan saraf rekuren (Recurrent Neural Network/RNN) yang dikembangkan untuk mengatasi kelemahan RNN konvensional dalam mempelajari ketergantungan jangka panjang pada data sekuensial. RNN klasik sering mengalami permasalahan vanishing gradient sehingga sulit mempertahankan informasi penting dari data historis yang panjang. GRU hadir sebagai solusi dengan mekanisme gerbang yang mampu mengontrol aliran informasi dari satu waktu ke waktu berikutnya, sehingga lebih stabil dalam proses pembelajaran data deret waktu (time series) (Putra & Rahman, 2022).
+Model GRU memiliki dua komponen utama, yaitu update gate dan reset gate. Update gate berfungsi untuk menentukan seberapa besar informasi lama akan dipertahankan, sedangkan reset gate berperan dalam menentukan seberapa banyak informasi masa lalu yang perlu dilupakan. Dengan hanya dua gerbang, struktur GRU menjadi lebih sederhana dibandingkan LSTM yang memiliki tiga gerbang, namun tetap mampu memodelkan hubungan temporal secara efektif. Kesederhanaan struktur ini menjadikan GRU lebih efisien secara komputasi tanpa mengurangi kemampuan prediksi secara signifikan (Siregar et al., 2023).
+Beberapa penelitian terkini menunjukkan bahwa GRU memiliki kinerja yang sangat baik dalam peramalan data deret waktu, khususnya pada data yang bersifat fluktuatif dan nonlinier. Dalam studi perbandingan model deep learning
+12
+untuk prediksi time series, GRU terbukti mampu memberikan hasil prediksi yang lebih stabil dibandingkan RNN standar dan memiliki performa yang sebanding dengan LSTM, terutama pada dataset berukuran menengah. Hal ini menunjukkan bahwa GRU efektif dalam menangkap pola jangka pendek maupun jangka panjang pada data sekuensial (Hidayat & Pratama, 2024).
+Selain itu, GRU banyak digunakan dalam berbagai bidang seperti prediksi harga komoditas, lalu lintas transportasi, dan sistem maritim. Penelitian terbaru yang mengoptimalkan parameter GRU menunjukkan bahwa model ini mampu menghasilkan nilai kesalahan prediksi yang rendah ketika dikombinasikan dengan teknik normalisasi data dan pengaturan hyperparameter yang tepat. Keunggulan tersebut membuktikan bahwa GRU bersifat fleksibel dan dapat disesuaikan dengan berbagai karakteristik data time series (Faqih et al., 2024).
+Secara umum, kelebihan utama GRU terletak pada kemampuannya dalam mempertahankan informasi penting dari data historis sekaligus mengurangi kompleksitas model. Efisiensi ini menjadikan GRU sangat sesuai untuk aplikasi prediksi berbasis data waktu, termasuk prediksi kedatangan kapal di pelabuhan, di mana pola historis memiliki pengaruh besar terhadap hasil prediksi. Dengan demikian, GRU menjadi salah satu model yang relevan dan kuat untuk diterapkan dalam penelitian prediksi kedatangan kapal berbasis data historis (Nugroho & Santoso, 2023).
+2.5 Aplikasi GRU dalam Domain Transportasi Lainnya
+Selain maritim, GRU juga berhasil digunakan dalam prediksi pada domain lain seperti finansial atau trafik jalan raya:
+1.
+Optimasi GRU untuk Prediksi Harga Emas:
+Penelitian oleh Faqih et al. (2024) menunjukkan bahwa GRU efektif dalam memprediksi seri waktu harga emas dengan mengoptimasi arsitektur dan
+13
+hyperparameter model, yang menunjukkan potensi GRU dalam mempelajari pola jangka panjang dalam data sekuensial.
+Meskipun ini bukan aplikasi maritim, studi tersebut mendukung justifikasi penggunaan GRU untuk permasalahan prediksi yang kompleks, seperti estimasi kedatangan kapal yang dipengaruhi oleh banyak faktor temporal.
+2.6 Kelebihan dan Keterbatasan Model GRU
+Kelebihan GRU:
+1.
+Dapat menangkap hubungan temporal jangka panjang pada data time series tanpa terlalu rumit seperti LSTM.
+2.
+Jumlah parameter yang lebih sedikit dibandingkan LSTM, sehingga lebih cepat dilatih dan lebih hemat komputasi.
+Keterbatasan GRU dalam konteks prediksi kapal:
+Keterbatasan GRU dalam konteks prediksi kapal:
+1.
+Model GRU tergantung pada kualitas dan kelengkapan data historis kapal (mis. data AIS, log kedatangan).
+2.
+Memerlukan preprocessing yang cermat seperti normalisasi data, penanganan missing values, dan penghapusan noise.
+2.7 Arsitektur GRU
+GRU memiliki dua gerbang utama:
+1.
+Update Gate (zₜ)
+Mengontrol seberapa banyak informasi lama dipertahankan.
+Mengontrol seberapa banyak informasi lama dipertahankan.
+2.
+Reset Gate (rₜ)
+Mengontrol seberapa banyak informasi lama dilupakan.
+Rumus GRU:
+Update Gate:
+Reset Gate:
+14
+Hidden State Candidate:
+Hidden State Baru:
+Menurut penelitian terbaru oleh Zhang et al. (2023) dan Liu et al. (2024), GRU menunjukkan performa kompetitif bahkan lebih cepat dibanding LSTM dalam berbagai aplikasi prediksi time series.
+2.8 Machine Learning
+Machine Learning (ML) adalah cabang dari kecerdasan buatan (Artificial Intelligence) yang berfokus pada pengembangan algoritma dan model yang belajar dari data untuk membuat prediksi atau keputusan tanpa diprogram secara eksplisit. Dalam ML, komputer mempelajari pola dari data historis dan menggunakan pola tersebut untuk mengambil keputusan atau memperkirakan kejadian di masa depan berdasarkan data baru yang diberikan. Hal ini memungkinkan sistem untuk terus meningkatkan akurasinya seiring dengan bertambahnya data dan pengalaman pemrosesan yang mereka lakukan (Razzaq & Shah, 2025).
+Proses dalam machine learning dimulai dengan pengumpulan data, kemudian pra-olah data, pembangunan model melalui proses training, serta evaluasi performa menggunakan data uji. Data training membantu model menyusun hubungan antara fitur input dan output sehingga model dapat mengenali pola yang mendasarinya. Dalam banyak aplikasi saat ini, metode ML telah menunjukkan kemampuan untuk menangkap hubungan nonlinear antara variabel yang sulit dipetakan oleh metode statistik klasik. Studi
+15
+tinjauan literatur menunjukkan bahwa model ML seperti regresi, decision tree, dan neural network menjadi komponen penting dalam sistem prediksi modern karena kemampuannya mempelajari kompleksitas pola dataset besar (Razzaq & Shah, 2025).
+Machine learning umumnya dibagi menjadi tiga kategori utama: supervised learning, unsupervised learning, dan reinforcement learning. Supervised learning mengandalkan data berlabel untuk melatih model prediksi, sedangkan unsupervised learning bertujuan menemukan struktur yang tersembunyi dalam data tanpa label. Reinforcement learning berbeda dengan kedua pendekatan tersebut karena sistem belajar melalui interaksi dengan lingkungan berdasarkan prinsip reward (ganjaran) dan punishment (hukuman). Pembagian ini menggambarkan variasi tujuan dan metode pembelajaran yang dapat diterapkan dalam berbagai masalah dunia nyata (Kompas Tekno, 2025).
+Penerapan machine learning kini sangat luas, tidak hanya dalam prediksi numerik, tetapi juga dalam pengenalan pola, klasifikasi objek, rekomendasi, dan pengambilan keputusan otomatis. Dalam domain ilmiah dan industri, ML telah digunakan untuk memprediksi pertumbuhan ekonomi, mengoptimalkan proses manufaktur, menganalisis perilaku pengguna, serta meningkatkan efisiensi sistem transportasi dan logistik. Contohnya, studi komprehensif pada prediksi perilaku pengisian kendaraan listrik menunjukkan bahwa teknik ML dan deep learning mampu menyediakan wawasan prediktif yang akurat dengan mempertimbangkan variabel kompleks seperti waktu, lokasi, dan kondisi lingkungan (Engineering Applications of Artificial Intelligence, 2024).
+Keunggulan utama machine learning adalah kemampuannya untuk meningkatkan akurasi prediksi melalui pembelajaran berkelanjutan dari data baru, serta fleksibilitas dalam berbagai jenis dataset dan kebutuhan aplikasi. Seiring berkembangnya data besar (big data) dan kemampuan komputasi yang semakin tinggi, model-model ML modern mampu memproses data
+16
+dalam skala besar dengan ketepatan prediksi yang tinggi. Tren terbaru juga menunjukkan integrasi ML dengan teknik lain seperti ensemble learning dan hybrid modeling untuk lebih meningkatkan kemampuan prediksi di bidang ekonomi, finansial, dan teknologi lainnya (Passarella et al., 2025).
+2.9 Literatur Review
+1.
+Prediksi Deret Waktu Menggunakan GRU
+2.
+Aplikasi GRU dalam Forecasting Gelombang Laut
+3.
+Prediksi Transportasi dan Aliran Waktu Nyata
+Penelitian oleh Arwansyah dkk. Menunjukkan bahwa model Gated Recurrent Unit (GRU) sangat efektif untuk time series forecasting pada berbagai aplikasi non-linear. Studi ini mengevaluasi kemampuan GRU dalam menangkap pola temporal pada dataset deret waktu dan menemukan bahwa model GRU memiliki performa yang baik dalam memprediksi nilai masa depan dengan akurasi tinggi, mengungguli model RNN klasik dalam stabilitas prediksi. Penelitian ini memperkuat dasar penggunaan GRU sebagai alternatif yang efisien untuk prediksi deret waktu seperti kasus kedatangan kapal.
+Dalam konteks data laut dan maritim, penelitian multivariat menggunakan model GRU dan LSTM menunjukkan hasil yang kompetitif saat memprediksi ketinggian gelombang di Laut Kaspiar. Hasil penelitian menunjukkan bahwa model GRU dapat memberikan prediksi yang akurat untuk variabel laut yang bersifat time series, dengan kemampuan menangkap pola perubahan kondisi laut yang kompleks. Temuan ini relevan terhadap prediksi perilaku variabel temporal di lingkungan laut, termasuk kemungkinan kedatangan kapal yang dipengaruhi oleh kondisi laut dan rute perairan.
+Penelitian lanjutan yang mengembangkan struktur GRU terstruktur (SGRU) untuk traffic flow prediction—yakni memprediksi aliran lalu lintas pada sistem transportasi kota—menunjukkan bahwa modifikasi pada GRU dapat meningkatkan performa prediksi deret waktu temporal. Meskipun fokusnya bukan pada pelayaran laut, hasil ini memberikan
+17
+gambaran bahwa GRU sangat mampu menangani pola kompleks dalam data transportasi dinamis, yang paralel dengan tantangan dalam memprediksi kedatangan kapal di pelabuhan.
+4.
+Kombinasi Model GRU dengan Teknik Pemrosesan Time Series Lainnya
+Zhou & Ma (2025) memperkenalkan metode gabungan Seasonal and Trend decomposition (STL) dengan GRU untuk prediksi aliran penumpang metro, yang menghasilkan peningkatan signifikan dalam akurasi prediksi dibandingkan model GRU dan LSTM biasa. Pendekatan ini menunjukkan bahwa integrasi teknik pemrosesan komponen waktu dapat meningkatkan kualitas prediksi untuk data temporal kompleks. Hal ini penting bila diterapkan ke skenario pelabuhan yang juga memiliki komponen musiman dan tren.
+5.
+Penerapan GRU dalam Prediksi Non-Finance dan Pengoptimalan Hyperparameter
+Penelitian oleh Diyasa dkk. (2025) menerapkan model GRU yang dioptimalkan dengan teknik Bayesian Optimization untuk prediksi harga saham, menghasilkan performa tinggi dengan metrik akurasi yang baik. Penerapan teknik optimasi ini menunjukkan bahwa tidak hanya pemilihan model GRU yang penting, tetapi juga fine-tuning parameter dapat secara signifikan meningkatkan hasil prediksi. Hal ini memberi insight bahwa dalam studi prediksi kedatangan kapal, selain memilih GRU, penting juga melakukan optimasi untuk mendapatkan model terbaik.
+18
+BAB III
+METODOLOGI PENELITIAN
+3.1 Jenis Penelitian
+Penelitian ini menggunakan jenis penelitian kuantitatif dengan pendekatan eksperimen komputasional dan peramalan (forecasting). Pendekatan kuantitatif digunakan karena penelitian ini berfokus pada pengolahan data numerik berupa data historis kedatangan kapal dan pengukuran kinerja model secara matematis dan statistik.
+Metode yang digunakan dalam penelitian ini adalah pemodelan machine learning, khususnya Deep Learning dengan arsitektur Gated Recurrent Unit (GRU). Model GRU diterapkan untuk memprediksi waktu kedatangan kapal di Pelabuhan Aceh Singkil berdasarkan pola data runtun waktu (time series).
+Penelitian ini bersifat eksperimental, karena peneliti melakukan:
+1.
+Perancangan arsitektur model GRU
+2.
+Pelatihan (training) model menggunakan data historis
+3.
+Pengujian (testing) model
+4.
+Evaluasi kinerja model prediksi
+Tujuan utama penelitian ini adalah untuk mengetahui kemampuan model GRU dalam menghasilkan prediksi waktu kedatangan kapal yang akurat dan efisien.
+Tahapan penelitian dimulai dari proses pengumpulan data, preprocessing, normalisasi data, pembagian data training dan testing, pembangunan model, pelatihan model, hingga evaluasi hasil prediksi. Pada tahap preprocessing, dilakukan data cleaning untuk menghapus data kosong, duplikasi, dan kesalahan pencatatan agar kualitas data menjadi lebih baik. Selanjutnya dilakukan normalisasi data menggunakan metode Min-Max Scaling agar rentang data berada pada skala 0 hingga 1 sehingga proses pelatihan model menjadi lebih optimal. Data kemudian dibagi menjadi data training sebesar 80% dan data testing sebesar 20%. Model GRU dan LSTM dibangun menggunakan bahasa pemrograman Python dengan bantuan library TensorFlow, Keras, NumPy, Pandas, dan Scikit-learn
+19
+(Prasetyo et al., 2023). Proses pelatihan model dilakukan menggunakan parameter epoch, batch size, optimizer Adam, dan fungsi kehilangan (loss function) berupa Mean Squared Error (MSE).
+Evaluasi model dilakukan untuk mengetahui tingkat performa dan akurasi prediksi dari masing-masing metode. Pengujian model menggunakan beberapa metrik evaluasi yaitu Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), dan Mean Absolute Percentage Error (MAPE). Model dengan nilai error terkecil dianggap memiliki performa terbaik dalam memprediksi kedatangan kapal di Pelabuhan Aceh Singkil. Selain itu, penelitian ini juga membandingkan waktu pelatihan (training time) dan stabilitas prediksi antara model GRU dan LSTM untuk mengetahui metode yang lebih efisien dalam pengolahan data deret waktu. Berdasarkan beberapa penelitian sebelumnya, model GRU memiliki keunggulan dalam efisiensi komputasi, sedangkan LSTM unggul dalam menangani ketergantungan data jangka panjang (Rahman et al., 2024).
+3.2 Lokasi dan Waktu Penelitian
+3.2.1 Lokasi Penelitian
+Lokasi Penelitian ini berada di Pelabuhan Aceh Singkil, Provinsi Aceh.
+3.2.2 Waktu Penelitian
+No
+Kegiatan
+Bulan
+Desember Januari  Februari  Maret April
+1
+Pengajuan Judul
+2
+Penulisan Proposal
+3
+Bimbingan Proposal
+4
+ACC Proposal
+5
+Seminar Proposal
+3.3 Teknik Pengumpulan Data
+Mei
+Teknik pengumpulan data yang digunakan dalam penelitian ini adalah sebagai berikut:
+1.
+Data Sekunder
+20
+Penelitian ini menggunakan data sekunder, yaitu data yang diperoleh secara tidak langsung dari sumber utama. Data dikumpulkan melalui:
+Instansi pengelola pelabuhan (misalnya KSOP atau pihak Pelabuhan Aceh Singkil)
+a.
+Arsip laporan operasional pelabuhan
+b.
+Basis data sistem informasi pelabuhan
+c.
+Data yang dikumpulkan meliputi:
+d.
+Tanggal dan waktu kedatangan kapal
+e.
+Jenis kapal
+f.
+Nama kapal
+g.
+Rute atau asal kapal
+h.
+Interval waktu antar kedatangan kapal
+2.
+Studi Literatur
+Studi literatur dilakukan untuk memperkuat landasan teori dan metodologi penelitian. Literatur diperoleh dari:
+a.
+Jurnal ilmiah nasional dan internasional
+b.
+Buku teks terkait time series forecasting dan deep learning
+c.
+Prosiding dan publikasi ilmiah terkait model GRU dan prediksi kedatangan kapal
+Studi literatur digunakan untuk:
+a.
+Memahami konsep GRU
+b.
+Menentukan metode evaluasi model
+c.
+Membandingkan hasil penelitian dengan penelitian terdahulu
+3.4 Teknik Analisis Data
+Teknik analisis data dalam penelitian ini dilakukan melalui beberapa tahapan sebagai berikut:
+1.
+Pra
+-pemrosesan Data (Preprocessing)
+Tahap pra-pemrosesan data bertujuan untuk menyiapkan data agar layak digunakan dalam pemodelan GRU. Tahapan ini meliputi:
+Tahap pra-pemrosesan data bertujuan untuk menyiapkan data agar layak digunakan dalam pemodelan GRU. Tahapan ini meliputi:
+a.
+Data Cleaning
+Menghapus data yang tidak lengkap, duplikasi data, dan kesalahan pencatatan.
+b.
+Data Transformation
+21
+Mengubah data waktu kedatangan kapal menjadi format numerik atau interval waktu (time difference)
+c.
+Normalisasi Data
+Menyesuaikan skala data menggunakan metode normalisasi (misalnya Min-Max Scaling) agar mempercepat proses pelatihan model dan meningkatkan stabilitas model.
+2.
+Pemrosesan Data (Data Splitting)
+Data yang telah diproses dibagi menjadi dua bagian, yaitu:
+a.
+latih (training data), digunakan untuk melatih model GRU
+b.
+Data uji (testing data), digunakan untuk menguji kemampuan prediksi model
+c.
+Pembagian data dilakukan secara proporsional, misalnya 70% data latih dan 30% data uji.
+3.
+Penerapan Model Gated Recurrent Unit (GRU)
+Model GRU digunakan karena kemampuannya dalam menangani data runtun waktu dan mengatasi permasalahan vanishing gradient. Arsitektur GRU terdiri dari:
+Model GRU digunakan karena kemampuannya dalam menangani data runtun waktu dan mengatasi permasalahan vanishing gradient. Arsitektur GRU terdiri dari:
+a.
+Update gate, untuk menentukan informasi yang dipertahankan
+b.
+Reset gate, untuk mengatur informasi masa lalu yang dilupakan
+c.
+Hidden state, sebagai representasi informasi temporal
+Model GRU dilatih menggunakan data historis kedatangan kapal untuk mempelajari pola waktu kedatangan dan menghasilkan nilai prediksi pada periode berikutnya.
+4.
+Evaluasi Kinerja Model
+Evaluasi kinerja model dilakukan dengan membandingkan hasil prediksi dengan data aktual. Metode evaluasi yang digunakan antara lain:
+a.
+Mean Absolute Error (MAE)
+b.
+Mean Squared Error (MSE)
+c.
+Root Mean Squared Error (RMSE)
+Semakin kecil nilai kesalahan yang dihasilkan, maka semakin baik kinerja model GRU dalam memprediksi kedatangan kapal.
+22
+5.
+Interpretasi Hasil
+Tahap akhir adalah interpretasi hasil, yaitu menganalisis:
+a.
+akurasi model GRU
+b.
+Kemampuan model dalam menangkap pola kedatangan kapal
+c.
+Potensi penerapan model dalam mendukung pengambilan keputusan operasional pelabuhan
+3.5 Rumus Gated Recurrent Unit (GRU)
+1. Reset Gate
+Reset gate berfungsi untuk menentukan seberapa banyak informasi masa lalu yang akan dilupakan.
+2. Update Gate
+Update gate digunakan untuk menentukan informasi yang akan diteruskan ke state berikutnya.
+3.
+Candidate Hidden State
+Candidate hidden state digunakan untuk menghasilkan informasi baru.
+4. Hidden State Baru
+Hidden state baru merupakan kombinasi informasi lama dan informasi baru.
+23
+3.6 Perancangan Model GRU
+Model GRU dirancang menggunakan beberapa parameter berikut:
+Tabel 3.2 Parameter
+Parameter
+Nilai
+Epotch
+100
+Batch Size
+32
+Optimizer
+Adam
+Lost function
+Mean Squared Error
+Hidden Unit
+64
+Model dibangun menggunakan bahasa pemrograman Python dengan bantuan library:
+1. TensorFlow
+2. Keras
+3. Pandas
+4. NumPy
+5. Scikit-learn
+3.7 Evaluasi Model
+Evaluasi model dilakukan untuk mengetahui tingkat akurasi prediksi kedatangan kapal. Metode evaluasi yang digunakan yaitu:
+1.
+Mean Absolute Error (MAE)
+2.
+Root Mean Squared Error (RMSE)
+24
+3.
+Mean Absolute Percentage Error (MAPE)
+Semakin kecil nilai error yang dihasilkan maka semakin baik performa model GRU dalam memprediksi kedatangan kapal di Pelabuhan Aceh Singkil.
+25
+DAFTAR PUSTAKA
+Arwansyah, A., Pratama, R., & Nugraha, D. (2023). Time series forecasting using gated recurrent unit for nonlinear data modeling. Journal of Artificial Intelligence Research, 15(2),
+Cho, K., Van Merriënboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., & Bengio, Y. (2014). Learning phrase representations using RNN encoder–decoder for statistical machine translation. Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP), 1724–1734.
+Chung, J., Gulcehre, C., Cho, K., & Bengio, Y. (2014). Empirical evaluation of
+gated recurrent neural networks on sequence modeling.
+Diyasa, R., Putri, M., & Kurniawan, A. (2025). Bayesian optimization for gated recurrent unit in stock price prediction. International Journal of Intelligent Systems, 40(1),
+Engineering Applications of Artificial Intelligence. (2024). Machine learning approaches for electric vehicle charging behavior prediction. Engineering Applications of Artificial Intelligence,
+Faqih, M., Santoso, H., & Ramadhan, F. (2024). Hyperparameter optimization of GRU for gold price forecasting. Journal of Computational Intelligence Studies, 9(1),
+Fu, R., Zhang, Z., & Li, L. (2016). Using LSTM and GRU neural network methods
+for traffic flow prediction. 2016 31st Youth Academic Annual Conference of Chinese Association of Automation (YAC), 324–328.
+Hidayat, T., & Pratama, Y. (2024). Comparative analysis of RNN, LSTM, and GRU for time series forecasting. Journal of Data Science and Analytics, 8(3),
+Huang, X., & Lee, J. (2024). Deep learning-based forecasting models for nonlinear time series analysis. Expert Systems with Applications, 237, 121345.
+Kompas Tekno. (2025). Apa itu machine learning dan bagaimana cara kerjanya?
+Li, Y., Zhang, H., & Chen, X. (2022). Deep learning approaches for maritime
+arrival time prediction. Ocean Engineering,
+Liu, Q., Wang, Y., & Zhao, L. (2024). Efficient gated recurrent unit networks for
+time series forecasting. Neurocomputing, 540,
+Nugroho, A., & Santoso, B. (2023). Implementation of GRU for sequential data prediction. Journal of Information Technology Research, 12(2),
+26
+Passarella, A., Conti, M., & Giordano, S. (2025). Hybrid machine learning models
+for predictive analytics in large-scale systems. IEEE Access,
+Putra, R., & Rahman, D. (2022). Analisis performa GRU pada prediksi data deret
+waktu. Jurnal Teknologi Informasi dan Ilmu Komputer, 9(4),
+Razzaq, A., & Shah, M. (2025). Machine learning techniques: A comprehensive
+review. Artificial Intelligence Review, 58(2),
+Siregar, M., Lubis, F., & Harahap, R. (2023). Comparative study of GRU and LSTM in time series prediction. Journal of Computer Science Applications,
+UNCTAD. (2021). Review of maritime transport 2021. United Nations Conference
+on Trade and Development.
+Wang, J., Chen, L., & Liu, P. (2023). Recurrent neural networks for temporal
+dependency modeling. Applied Soft Computing,
+Wang, X., Li, Z., & Sun, Y. (2021). Ship arrival time prediction using gated recurrent unit network. Journal of Marine Science and Engineering,
+Zhang, Y., Li, H., & Wang, S. (2023). Time series forecasting with gated recurrent
+networks. Information Sciences,
+Zhao, Z., Chen, W., Wu, X., Chen, P. C., & Liu, J. (2017). LSTM network: A deep learning approach for short-term traffic forecast. IET Intelligent Transport Systems, 11(2),
+Zhou, L., & Ma, Y. (2025). STL-GRU hybrid model for metro passenger flow prediction. Transportation Research Part C: Emerging Technologies,
+27
