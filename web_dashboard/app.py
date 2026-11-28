@@ -156,7 +156,7 @@ if menu == "📊 Dashboard Analisis Trip":
                 text=route_counts
             )
             fig_bar.update_layout(xaxis_tickangle=-30, showlegend=False, height=400)
-            st.plotly_chart(fig_bar, use_container_width=True)
+            st.plotly_chart(fig_bar, width="stretch")
             
         with col_chart2:
             st.subheader("Rata-Rata Durasi Perjalanan per Lintasan (Jam)")
@@ -169,7 +169,7 @@ if menu == "📊 Dashboard Analisis Trip":
                 text=[f"{m} Jam" for m in route_means]
             )
             fig_dur.update_layout(xaxis_tickangle=-30, showlegend=False, height=400)
-            st.plotly_chart(fig_dur, use_container_width=True)
+            st.plotly_chart(fig_dur, width="stretch")
             
     # Statistik per Armada Kapal
     st.subheader("Karakteristik Operasional Berdasarkan Armada Kapal")
@@ -184,7 +184,7 @@ if menu == "📊 Dashboard Analisis Trip":
                 "Durasi Rata-Rata (Jam)": round(s_data["mean"], 2),
                 "Durasi Terlama (Jam)": round(s_data["max"], 2)
             })
-        st.dataframe(pd.DataFrame(ship_rows), use_container_width=True)
+        st.dataframe(pd.DataFrame(ship_rows), width="stretch")
 
 # ==============================================================================
 # 5. MODUL 2: FORM SIMULASI PREDIKSI KEDATANGAN KAPAL (ETA)
@@ -294,7 +294,7 @@ elif menu == "📈 Evaluasi Model GRU (Akurasi)":
         st.subheader("Kurva Konvergensi Loss (100 Epochs)")
         loss_img_path = os.path.join(ASSETS_DIR, "evaluasi_model_gru.png")
         if os.path.exists(loss_img_path):
-            st.image(loss_img_path, caption="Grafik MSE Training Loss vs Validation Loss (Model GRU)", use_container_width=True)
+            st.image(loss_img_path, caption="Grafik MSE Training Loss vs Validation Loss (Model GRU)", width="stretch")
         else:
             st.warning("File grafik evaluasi_model_gru.png tidak ditemukan.")
             
@@ -321,7 +321,7 @@ elif menu == "📈 Evaluasi Model GRU (Akurasi)":
                 height=400,
                 legend=dict(yanchor="top", y=0.99, xanchor="left", x=0.01)
             )
-            st.plotly_chart(fig_comp, use_container_width=True)
+            st.plotly_chart(fig_comp, width="stretch")
 
 # ==============================================================================
 # 7. MODUL 4: RIWAYAT DATA TRIP & EKSPOR
@@ -339,7 +339,7 @@ elif menu == "📋 Riwayat Data Trip & Ekspor":
             
         filtered_df = pred_df[(pred_df["kapal"].isin(filter_kapal)) & (pred_df["lintasan"].isin(filter_lintasan))]
         
-        st.dataframe(filtered_df, use_container_width=True)
+        st.dataframe(filtered_df, width="stretch")
         
         # Tombol Download CSV
         csv_data = filtered_df.to_csv(index=False).encode('utf-8')
