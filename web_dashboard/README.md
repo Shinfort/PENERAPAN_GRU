@@ -97,12 +97,15 @@ pip install -r requirements.txt
 Jalankan server aplikasi web lokal dengan salah satu cara praktis berikut:
 
 **Opsi A (Paling Mudah):**
+
 ```powershell
 python run.py
 ```
+
 *(atau cukup klik dua kali file `jalankan_dashboard.bat` di File Explorer).*
 
 **Opsi B (Perintah Langsung):**
+
 ```powershell
 python -m streamlit run app.py --server.showEmailPrompt false --browser.gatherUsageStats false
 ```
@@ -110,10 +113,12 @@ python -m streamlit run app.py --server.showEmailPrompt false --browser.gatherUs
 *(Catatan: Flag `--server.showEmailPrompt false` mencegah Streamlit berhenti meminta input email onboarding pertama kali, dan konfigurasi otomatis tersimpan di `.streamlit/config.toml`).*
 
 Setelah perintah dijalankan, server akan tetap aktif dan terminal akan menampilkan tautan:
+
 ```text
 Local URL: http://localhost:8501
 Network URL: http://...:8501
 ```
+
 Buka browser Anda di alamat:
 👉 **`http://localhost:8501`**
 
