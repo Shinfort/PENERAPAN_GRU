@@ -1,131 +1,81 @@
 ![1795860175782](image/README/1795860175782.png)
 
-# Dashboard Analisis & Prediksi Kedatangan Kapal Pelabuhan Aceh Singkil
+# Sistem Analisis & Prediksi Kedatangan Kapal (Model GRU)
 
-**Penerapan Model Gated Recurrent Unit (GRU) untuk Prediksi Kedatangan Kapal di Pelabuhan Aceh Singkil**
-
-*Aplikasi Web Dashboard Interaktif (Opsi 1) yang Dikembangkan Khusus Berdasarkan Proposal Skripsi Bab I – III.*
-
----
-
-## 📌 1. Tentang Proyek
-
-Folder ini (`web_dashboard/`) merupakan modul perangkat lunak mandiri yang dirancang khusus untuk memproses, menganalisis, dan memprediksi waktu kedatangan kapal di Pelabuhan Aceh Singkil menggunakan model deep learning **Gated Recurrent Unit (GRU)**.
-
-Pemisahan folder ini bertujuan agar:
-
-1. **Data & Dokumen Skripsi** (naskah proposal, dokumen Word/PDF, dan referensi APA 2020–2025) tetap aman di folder utama proyek.
-2. **Data & Aplikasi Web** memiliki lingkungan kerja mandiri yang rapi, terstruktur, dan siap didemonstrasikan di hadapan dosen penguji pada saat seminar proposal (sempro) maupun sidang skripsi.
+**Judul Skripsi:** *Penerapan Model Gated Recurrent Unit (GRU) untuk Prediksi Kedatangan Kapal di Pelabuhan Aceh Singkil*  
+**Naskah Lengkap:** [Skripsi_Bab_I_V_Lengkap.docx](../Skripsi_Bab_I_V_Lengkap.docx) | **README Utama:** [../README.md](../README.md)
 
 ---
 
-## 📂 2. Struktur Folder & Isi Data
+## 1. Arah & Tujuan Sistem
+
+Folder `web_dashboard/` merupakan implementasi perangkat lunak dashboard interaktif untuk menjawab langsung **3 Rumusan Masalah** serta mematuhi **3 Batasan Masalah** skripsi:
+1. Mengaudit dan membersihkan file Excel operasional mentah/kotor (membuang baris catatan wawancara non-trip, memisahkan trip tanpa jam vs trip dengan jam valid).
+2. Menganalisis pola historis kedatangan kapal pada skala **harian dan bulanan** meliputi **3 armada** (*KMP. Aceh Hebat 1, KMP. Aceh Hebat 3, KMP. Teluk Sinabang*), **12 lintasan aktif**, jam keberangkatan, serta dampak gangguan (*Cuaca Buruk, Inaportnet, SPB, Muatan*).
+3. Melatih dan menerapkan model **Gated Recurrent Unit (GRU)** (`GRU(64) -> Dense(16, ReLU) -> Dense(1)`) untuk memprediksi durasi pelayaran dan **ETA (WIB)** serta mengevaluasinya dengan **MAE**, **RMSE**, **MAPE**, dan **R²**.
+
+> **Catatan Perilaku Awal:** Website sengaja dibiarkan dalam keadaan **kosong** pada Modul 1–4 sampai Anda mengunggah berkas `.xlsx` (misalnya `Data Trip Singkil 2025.xlsx`) melalui panel unggah di sidebar. Menu **5 (Penjelasan Skripsi, Website & Glosarium)** tetap dapat dibaca kapan saja tanpa mengunggah file.
+
+---
+
+## 2. Struktur Folder `web_dashboard/`
 
 ```text
 web_dashboard/
-│
-├── README.md                   <-- Panduan pengoperasian dan dokumentasi sistem (dokumen ini)
-├── DATA_PLANNING.md            <-- Pemetaan rinci data skripsi vs data website dashboard
-├── requirements.txt            <-- Daftar dependensi pustaka Python
-├── app.py                      <-- File utama aplikasi antarmuka Streamlit Dashboard
-│
-├── data/                       <-- Direktori penyimpanan data yang digunakan website
-│   ├── raw/
-│   │   └── Data Trip Singkil 2025.xlsx   <-- Data sekunder riil operasional KSOP Singkil
-│   └── processed/
-│       ├── analisis_data_kapal.json      <-- Ringkasan statistik durasi kapal & rute
-│       ├── hasil_prediksi_gru.csv        <-- Log komparasi data aktual vs prediksi
-│       └── hasil_prediksi_kapal.csv      <-- Cadangan data hasil inferensi
-│
-├── models/                     <-- Model deep learning terlatih
-│   ├── best_model.keras        <-- Model GRU terbaik (sesuai konfigurasi Tabel 3.2 skripsi)
-│   └── best_model_real.keras   <-- Model GRU alternatif untuk pengujian
-│
-└── assets/                     <-- Gambar visualisasi & kurva evaluasi
-    ├── evaluasi_model_gru.png  <-- Grafik konvergensi Loss Training vs Validation
-    └── evaluasi_model_kapal.png<-- Visualisasi perbandingan error galat
+├── .streamlit/config.toml            <-- Pengaturan port 8501 & paksa tema putih (light mode)
+├── README.md                         <-- Dokumentasi folder web dashboard
+├── DATA_PLANNING.md                  <-- Pemetaan variabel data skripsi vs website
+├── requirements.txt                  <-- Dependensi pustaka Python dashboard
+├── app.py                            <-- Aplikasi utama Streamlit (Modul 1 s.d. 5)
+├── gru_pipeline.py                   <-- Pembersihan Excel kotor & inferensi NumPy GRU
+├── train_gru.py                      <-- Skrip pelatihan ulang GRU (PyTorch) & ekspor evaluasi
+├── run.py                            <-- Launcher server Streamlit
+├── jalankan_dashboard.bat            <-- Shortcut klik ganda Windows
+├── models/
+│   ├── gru_singkil_weights.npz       <-- Bobot terlatih model GRU (Best Epoch = 60)
+│   └── gru_singkil_meta.json         <-- Metadata scaler, fitur (28 dim), & metrik evaluasi
+└── data/
+    ├── raw/Data Trip Singkil 2025.xlsx
+    └── processed/
+        ├── hasil_prediksi_gru.csv    <-- Evaluasi pada 20% unseen test set (135 trip)
+        └── training_history.csv      <-- Riwayat loss training & validation (100 epoch)
 ```
 
 ---
 
-## 🎯 3. Fitur Utama Dashboard (Selaras dengan Bab I – III Skripsi)
+## 3. Cara Membuat Website (Ringkasan Tahapan Teknis)
 
-1. **Dashboard Statistik Historis & Karakteristik Trip (Rumusan Masalah 1.2 butir 1):**
-
-   - Menampilkan total trip (1.049 records), total trip lengkap (679 trip), dan armada aktif (KMP. Aceh Hebat 1, KMP. Aceh Hebat 3, KMP. Teluk Sinabang).
-   - Visualisasi diagram batang frekuensi pelayaran per lintasan/rute.
-   - Ringkasan durasi tempuh minimum, rata-rata, dan maksimum per armada.
-2. **Form Simulasi Prediksi Kedatangan Kapal / ETA (Rumusan Masalah 1.2 butir 2):**
-
-   - Input interaktif: Pilihan kapal, pilihan lintasan, tanggal, dan jam keberangkatan.
-   - Tombol prediksi yang menjalankan model GRU secara instan.
-   - Output: **Estimasi Durasi Perjalanan** dan **Jam Tiba Perkiraan (Estimated Time of Arrival / ETA)** dalam waktu WIB.
-3. **Panel Evaluasi Kinerja & Akurasi Model (Rumusan Masalah 1.2 butir 3 & Subbab 3.7):**
-
-   - Kartu metrik evaluasi akurasi ilmiah:
-     - **MAE (Mean Absolute Error):** Rata-rata selisih waktu dalam jam/menit.
-     - **RMSE (Root Mean Squared Error):** Simpangan galat kuadrat.
-     - **MAPE (Mean Absolute Percentage Error):** Tingkat persentase ketepatan model.
-   - Visualisasi kurva *Loss Function* MSE selama 100 Epochs untuk membuktikan kestabilan model.
-4. **Tabel Riwayat Trip & Ekspor Data Operasional (Manfaat Penelitian 1.5):**
-
-   - Tabel dinamis hasil prediksi vs aktual yang dilengkapi fitur pencarian dan filter.
-   - Tombol ekspor laporan ke format **Excel (.xlsx)** atau **CSV** untuk pihak pelabuhan.
+1. **Konfigurasi Tema & Lingkungan:** Siapkan `requirements.txt` (`streamlit`, `pandas`, `numpy`, `plotly`, `openpyxl`, `scikit-learn`) dan atur `[theme] base = "light"` pada `.streamlit/config.toml` serta aturan CSS di `app.py` agar tampilan tetap putih bersih dengan teks hitam/biru tua (`#0F172A` / `#1E3A8A`).
+2. **Pipeline Pembersihan Data Kotor (`gru_pipeline.py`):** Deteksi `Sheet2` dan header baris ke-5, pisahkan 10 baris wawancara non-trip, pisahkan 370 trip tanpa jam (Jan–Apr 2025) vs 679 trip valid (Mei–Des 2025), hitung durasi lintas tengah malam, serta bangun 28 fitur input.
+3. **Pelatihan Model GRU (`train_gru.py`):** Terapkan `MinMaxScaler` pada `X` dan `y` hanya pada data latih (*no data leakage*), susun sekuens `seq_len = 5`, latih `GRU(64) -> Dense(16, ReLU) -> Dense(1)` selama 100 epoch dengan *Adam* & *MSE*, lalu simpan ke `models/gru_singkil_weights.npz` & `gru_singkil_meta.json`.
+4. **Antarmuka Dashboard (`app.py`):** Susun navigasi **5 Modul** (Audit Data Kotor, Pola & Karakteristik RM 1, Model & Simulasi ETA RM 2, Evaluasi Akurasi & Ekspor RM 3, serta Penjelasan Skripsi & Glosarium).
 
 ---
 
-## 🚀 4. Cara Menjalankan Dashboard
+## 4. Cara Menjalankan Website
 
-### Langkah 1: Buka Terminal pada Folder Ini
-
-Pastikan terminal berada di direktori `web_dashboard`:
-
-```powershell
-cd "e:\Web\Deep Learning GRU\web_dashboard"
-```
-
-### Langkah 2: Instalasi Dependensi Pustaka
-
-Jalankan perintah instalasi dependensi (cukup satu kali):
-
-```bash
-pip install -r requirements.txt
-```
-
-### Langkah 3: Jalankan Aplikasi Streamlit
-
-Jalankan server aplikasi web lokal dengan salah satu cara praktis berikut:
-
-**Opsi A (Paling Mudah):**
-
-```powershell
-python run.py
-```
-
-*(atau cukup klik dua kali file `jalankan_dashboard.bat` di File Explorer).*
-
-**Opsi B (Perintah Langsung):**
-
-```powershell
-python -m streamlit run app.py --server.showEmailPrompt false --browser.gatherUsageStats false
-```
-
-*(Catatan: Flag `--server.showEmailPrompt false` mencegah Streamlit berhenti meminta input email onboarding pertama kali, dan konfigurasi otomatis tersimpan di `.streamlit/config.toml`).*
-
-Setelah perintah dijalankan, server akan tetap aktif dan terminal akan menampilkan tautan:
-
-```text
-Local URL: http://localhost:8501
-Network URL: http://...:8501
-```
-
-Buka browser Anda di alamat:
-👉 **`http://localhost:8501`**
+1. Buka PowerShell pada direktori `web_dashboard`:
+   ```powershell
+   cd "e:\Web\Deep Learning GRU\web_dashboard"
+   ```
+2. Pasang dependensi (cukup sekali):
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+3. Jalankan aplikasi:
+   ```powershell
+   python run.py
+   ```
+   *(atau klik ganda `jalankan_dashboard.bat`, atau jalankan `python -m streamlit run app.py`)*.
+4. Buka **`http://localhost:8501`** di browser lalu unggah `Data Trip Singkil 2025.xlsx` di sidebar kiri.
 
 ---
 
-## 🔗 5. Dokumen Terkait
+## 5. Cara Mematikan Website
 
-- [DATA_PLANNING.md](DATA_PLANNING.md) – Pemetaan teknis variabel data skripsi ke variabel antarmuka web.
-- [Proposal_Skripsi_Bab_I_III_Revisi_Final.docx](../Proposal_Skripsi_Bab_I_III_Revisi_Final.docx) – Naskah skripsi acuan.
-- [rekomendasi_referensi_skripsi.md](../rekomendasi_referensi_skripsi.md) – Daftar pustaka mutakhir 2020–2025 APA 7th edition.
+1. **Di Terminal / `jalankan_dashboard.bat`:** Tekan **`Ctrl + C`** di jendela terminal (jika muncul `Terminate batch job (Y/N)?`, ketik **`Y`** lalu `Enter`).
+2. **Via PowerShell (jika port 8501 masih menyala di latar belakang):**
+   ```powershell
+   Get-NetTCPConnection -LocalPort 8501 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+   ```
+3. **Melalui Asisten AI:** Beri instruksi **"matikan streamlit"** atau **"matikan website"**.

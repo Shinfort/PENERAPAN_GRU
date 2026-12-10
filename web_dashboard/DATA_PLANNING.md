@@ -1,83 +1,78 @@
-# Data Planning & Mapping Sistem Dashboard Kapal Singkil
-**Integrasi Data Skripsi Bab I – III ke Dashboard Analisis & Prediksi Berbasis Streamlit**
+# Data Planning & Mapping Sistem Dashboard Kapal Aceh Singkil
+
+**Integrasi Data Skripsi Bab I – V ke Dashboard Analisis & Prediksi Berbasis Streamlit**
 
 ---
 
 ## 1. Tujuan Pemetaan Data
-Dokumen ini merinci pemetaan antara:
-1. **Data Penelitian Skripsi:** Berdasarkan dokumen `Proposal_Skripsi_Bab_I_III_Revisi_Final.docx` (khususnya Subbab 1.2 Rumusan Masalah, Subbab 3.3 Teknik Pengumpulan Data, Subbab 3.4 Preprocessing, dan Subbab 3.7 Evaluasi Model).
-2. **Data yang Digunakan pada Aplikasi Web Dashboard:** Memastikan bahwa seluruh data, grafik, dan metrik yang ditampilkan pada dashboard Streamlit bersumber secara valid, teruji, dan selaras dengan isi naskah skripsi.
+
+Dokumen ini mendokumentasikan keselarasan antara:
+1. **Naskah Skripsi Lengkap:** [Skripsi_Bab_I_V_Lengkap.docx](../Skripsi_Bab_I_V_Lengkap.docx) (khususnya Rumusan Masalah `1.2`, Batasan Masalah `1.3`, Pengumpulan & Analisis Data `3.3–3.7`, serta Hasil & Pembahasan `4.1–4.3`).
+2. **Aplikasi Web Dashboard:** Berkas pada `web_dashboard/` (`gru_pipeline.py`, `train_gru.py`, dan `app.py`) agar seluruh statistik, grafik, simulasi ETA, serta metrik evaluasi bersumber dari komputasi data riil secara *end-to-end*.
 
 ---
 
-## 2. Struktur Pemisahan Data & Lingkungan Kerja
+## 2. Pemisahan Ranah Berkas & Arsitektur Sistem
 
-Untuk menjaga kerapian dan transparansi riset, data dipisahkan secara tegas ke dalam dua ranah:
-
-```
-├── [Folder Utama Skripsi] (e:\Web\Deep Learning GRU\)
-│   ├── Proposal_Skripsi_Bab_I_III_Revisi_Final.docx  --> Naskah Utama Skripsi
-│   ├── Skripsi Bab I - III.docx / .pdf               --> Dokumen Draft & Hasil Revisi
-│   ├── rekomendasi_referensi_skripsi.md              --> Rujukan Ilmiah (2020-2025)
-│   ├── Data Trip Singkil 2025.xlsx                   --> Master File Data Mentah KSOP
-│   └── script pelatihan (*.py)                       --> Eksperimen Training GRU
-│
-└── [Folder Aplikasi Web] (web_dashboard/)
-    ├── DATA_PLANNING.md                              --> Dokumen ini
-    ├── README.md                                     --> Petunjuk Instalasi & Panduan Web
-    ├── requirements.txt                              --> Dependensi Lingkungan Web
-    ├── app.py                                        --> Kode Utama Dashboard Streamlit
-    ├── data/
-    │   ├── raw/
-    │   │   └── Data Trip Singkil 2025.xlsx           --> Data Historis Master untuk Web
-    │   └── processed/
-    │       ├── analisis_data_kapal.json              --> Statistik Agregat Karakteristik Rute
-    │       └── hasil_prediksi_gru.csv                --> Log Komparasi Prediksi vs Aktual
+```text
+e:\Web\Deep Learning GRU\
+├── Skripsi_Bab_I_V_Lengkap.docx        --> Naskah utama skripsi BAB I–V & Daftar Pustaka
+├── Data Trip Singkil 2025.xlsx         --> Master file Excel mentah (1.059 baris non-kosong)
+├── gambar/                             --> Diagram BAB III & 6 grafik evaluasi BAB IV
+├── referensi/                          --> 13 PDF jurnal acuan & reftext.txt
+└── web_dashboard/
+    ├── .streamlit/config.toml          --> Paksa tema terang (Putih) & port 8501
+    ├── DATA_PLANNING.md                --> Dokumen pemetaan ini
+    ├── README.md                       --> Panduan pengoperasian dashboard
+    ├── requirements.txt                --> Dependensi Python antarmuka web
+    ├── app.py                          --> Antarmuka Streamlit (Modul 1 s.d. 5)
+    ├── gru_pipeline.py                 --> Audit data kotor Excel & inferensi NumPy GRU
+    ├── train_gru.py                    --> Pelatihan model GRU (PyTorch) & ekspor artefak
     ├── models/
-    │   ├── best_model.keras                          --> Model Bobot GRU (Tabel 3.2)
-    │   └── best_model_real.keras                     --> Model GRU Alternatif
-    └── assets/
-        ├── evaluasi_model_gru.png                    --> Grafik Konvergensi Training Loss
-        └── evaluasi_model_kapal.png                  --> Grafik Sebaran Error
+    │   ├── gru_singkil_weights.npz     --> Bobot terbaik model GRU (Best Epoch = 60)
+    │   └── gru_singkil_meta.json       --> Parameter MinMaxScaler, OneHot, fitur, & metrik
+    └── data/
+        ├── raw/Data Trip Singkil 2025.xlsx
+        └── processed/
+            ├── hasil_prediksi_gru.csv  --> Hasil evaluasi pada 135 sekuens data uji
+            └── training_history.csv    --> Kurva konvergensi MSE Loss (100 epoch)
 ```
 
 ---
 
-## 3. Matriks Pemetaan Atribut Data: Skripsi vs Web Dashboard
+## 3. Hasil Audit Data Kotor & Pemetaan Atribut (Excel -> Website -> Skripsi)
 
-| No | Atribut pada Skripsi (Subbab 3.3) | Sumber Data & Tipe | Penanganan Preprocessing (Subbab 3.4) | Representasi di Web Dashboard |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | **Tanggal Pelayaran** | `Data Trip Singkil 2025.xlsx` (Kolom Tanggal) | Parsing serial date Excel ke format standar `YYYY-MM-DD`. | Filter rentang tanggal pada sidebar; sumbu waktu grafik tren kedatangan. |
-| **2** | **Nama Kapal** | Kategori string (KMP. Aceh Hebat 1, KMP. Aceh Hebat 3, KMP. Teluk Sinabang) | Encoding kategori / label mapping. | Dropdown pilihan kapal pada Form Prediksi; filter visualisasi armada. |
-| **3** | **Lintasan / Rute** | Kategori string (6 rute: Singkil–P. Banyak, Sinabang–Singkil, Calang–Sinabang, dll.) | Encoding kategori rute pelayaran. | Dropdown pilihan rute yang disaring dinamis; diagram batang frekuensi trip. |
-| **4** | **Jam Keberangkatan** | Waktu format desimal/jam (misal: 18.5 untuk 18:30 WIB) | Konversi ke format jam numerik $[0.0 - 24.0]$. | Input Time Picker pada form; digunakan sebagai basis penentuan jam tiba. |
-| **5** | **Durasi Perjalanan Aktual** | Jam desimal (Waktu Tiba - Waktu Berangkat) | Pembersihan anomali (data negatif/rusak dihapus); scaling Min-Max $[0, 1]$. | Ditampilkan pada tabel riwayat trip; sumbu Y pada kurva Actual vs Predicted. |
-| **6** | **Durasi Hasil Prediksi GRU** | Output inferensi model `best_model.keras` | Inverse scaling kembali ke satuan jam riil desimal. | Ditampilkan sebagai **Estimasi Durasi** (Jam & Menit) pada kartu hasil prediksi. |
-| **7** | **Estimasi Waktu Tiba (ETA)** | Hasil kalkulasi: $\text{Jam Berangkat} + \text{Durasi Prediksi}$ | Modulo 24 jam & penambahan hari jika melewati tengah malam. | Ditampilkan sebagai **Jam Tiba Perkiraan (ETA)** dalam format WIB. |
-| **8** | **Galat / Error Prediksi** | Selisih: $\text{Durasi Aktual} - \text{Durasi Prediksi}$ | Dihitung per trip untuk evaluasi MAE & RMSE. | Kolom deviasi pada tabel; indikator akurasi berwarna (Hijau: selisih < 30 mnt). |
+Sesuai `gru_pipeline.py`, file mentah `Data Trip Singkil 2025.xlsx` (`Sheet2`, header baris ke-5) diproses menjadi kelompok berikut:
 
----
+| Tahap / Kelompok Data | Jumlah Baris | Periode | Penanganan Sistem (`gru_pipeline.py`) |
+| :--- | :---: | :--- | :--- |
+| **Total Baris Non-Kosong** | `1.059` | — | Membuang 2 kolom awal `Unnamed` dan baris kosong menyeluruh. |
+| **Baris Non-Trip (Wawancara)** | `10` | — | 5 pasang tanya-jawab keterlambatan di bawah tabel dipisahkan dari deret waktu. |
+| **Total Record Trip** | `1.049` | `1 Jan – 31 Des 2025` | `354` hari aktif (rata-rata `2,96` trip/hari, maks `6` trip/hari). |
+| **Kelompok 1: Tanpa Jam** | `370` | `1 Jan – 30 Apr 2025` | Kolom `JAM BERANGKAT`/`JAM TIBA` bernilai `NaN`; dianalisis pada Modul 2 (frekuensi armada, 12 rute, skala harian/bulanan). |
+| **Kelompok 2: Dengan Jam Valid** | `679` | `1 Mei – 31 Des 2025` | Durasi valid `0,5–30` jam (`0` outlier; rata-rata `9,97 jam`, rentang `2,63–19,08 jam`); dipakai untuk analisis durasi & pemodelan GRU. |
 
-## 4. Alur Integrasi Model GRU ke Dashboard
-
-1. **Konfigurasi Hyperparameter (Sesuai Tabel 3.2 Naskah):**
-   - Arsitektur: Input Layer $\rightarrow$ GRU Layer (64 Hidden Units) $\rightarrow$ Dense Output Layer.
-   - Epoch: 100
-   - Batch Size: 32
-   - Optimizer: Adam
-   - Loss Function: Mean Squared Error (MSE)
-2. **Pemuatan Model (*Model Loading*):**
-   - Model `best_model.keras` dimuat ke dalam memori Streamlit menggunakan fungsi ber-dekorator `@st.cache_resource`. Ini memastikan model hanya dimuat satu kali saat server pertama kali diaktifkan sehingga performa dashboard tetap ringan dan cepat.
-3. **Mekanisme Inferensi Real-Time:**
-   - Ketika pengguna menekan tombol *"Hitung Prediksi Kedatangan"*, web mengambil input kapal, lintasan, dan jam berangkat.
-   - Data dinormalisasi menggunakan parameter scaler yang sama saat pelatihan.
-   - Model GRU mengeksekusi prediksi, dan hasilnya langsung dikonversi menjadi waktu jam tiba (WIB).
+### Rekayasa 28 Fitur Masukan GRU (`train_gru.py`)
+1. **Identitas Armada (`KAPAL`, One-Hot, 3 fitur):** `KMP. ACEH HEBAT 1`, `KMP. ACEH HEBAT 3`, `KMP. TELUK SINABANG`.
+2. **Identitas Rute (`LINTASAN`, One-Hot, 12 fitur):** Seluruh 12 lintasan pulang-pergi (*Singkil–Pulau Banyak PP, Singkil–Sinabang PP, Sinabang–Calang PP, Labuhan Haji–Sinabang PP, Pulau Banyak–Sinabang PP, Meulaboh–Sinabang PP*).
+3. **Fitur Kalender, Siklikal & Gangguan (`NUM_COLS`, 12 fitur ternormalisasi Min-Max `[0, 1]`):** `HARI_MINGGU`, `BULAN_NUM`, `HARI_BULAN`, `IS_WEEKEND`, `JB_H`, `SIN_JAM`, `COS_JAM`, serta 5 indikator biner kolom `KETERANGAN` (`ADA_GANGGUAN`, `CUACA_BURUK`, `INAPORTNET`, `SPB`, `MUATAN`).
+4. **Lag Durasi Historis (1 fitur):** Nilai durasi ternormalisasi pada `4` langkah waktu sebelumnya dalam jendela sekuens `seq_len = 5` (dan bernilai `0.0` pada langkah target `t` agar tidak terjadi kebocoran target).
 
 ---
 
-## 5. Ringkasan Metrik Evaluasi yang Ditampilkan (Subbab 3.7)
+## 4. Konfigurasi Model GRU & Hasil Evaluasi Resmi (Subbab 3.6 & 4.3)
 
-Dashboard menampilkan 3 metrik kuantitatif resmi yang diwajibkan pada proposal skripsi:
-1. **Mean Absolute Error (MAE):** Rata-rata selisih mutlak antara waktu aktual dan waktu prediksi kapal (dalam satuan jam desimal dan menit).
-2. **Root Mean Squared Error (RMSE):** Akar rata-rata kuadrat galat yang memberikan bobot lebih pada deviasi besar.
-3. **Mean Absolute Percentage Error (MAPE):** Rata-rata persentase galat terhadap waktu aktual untuk membuktikan keandalan model GRU secara persentase akurasi.
+1. **Arsitektur & Hyperparameter:**
+   * Arsitektur: `Input(28) -> GRU(64) -> Dense(16, ReLU) -> Dense(1)`
+   * `sequence_length = 5` (`675` sekuens kronologis total: `459` train + `81` validation = `540` [80%], serta `135` unseen test [20%])
+   * `epochs = 100` (`Best Epoch = 60`, `best_val_loss = 0,002831`)
+   * `batch_size = 32`, `optimizer = Adam (lr = 0,001)`, `loss = MSE`
+   * Normalisasi `MinMaxScaler` pada `X` dan `y` di-`fit` **hanya pada 80% data latih** (*no data leakage*).
+2. **Metrik Resmi pada 20% Unseen Test Set (`n = 135`, 9 November – 31 Desember 2025):**
+   * **MAE:** `0,7719 jam` (`± 46,3 menit`)
+   * **RMSE:** `1,0240 jam`
+   * **MAPE:** `9,27%` (Akurasi `90,73%`)
+   * **R²:** `0,9572`
+3. **Perilaku Keamanan Antarmuka (`app.py`):**
+   * Dashboard berada dalam keadaan **kosong** pada Modul 1–4 sebelum pengguna mengunggah file `.xlsx` melalui sidebar.
+   * **Modul 5** (*Penjelasan Skripsi, Website & Glosarium*) selalu dapat diakses sebagai panduan akademik dan definisi istilah.

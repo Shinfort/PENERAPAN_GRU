@@ -1,0 +1,105 @@
+{
+  "architecture": "GRU(64) -> Dense(16, ReLU) -> Dense(1)",
+  "hidden_units": 64,
+  "epochs": 100,
+  "best_epoch": 60,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "optimizer": "Adam",
+  "loss_function": "MSE",
+  "sequence_length": 5,
+  "input_dim": 28,
+  "total_sequences": 675,
+  "train_sub_count": 459,
+  "val_sub_count": 81,
+  "test_count": 135,
+  "metrics": {
+    "mae": 0.7719,
+    "mae_minutes": 46.3,
+    "rmse": 1.024,
+    "mape": 9.27,
+    "r2": 0.9572,
+    "best_val_loss": 0.002831
+  },
+  "audit": {
+    "sheet_name": "Sheet2",
+    "header_row": 5,
+    "total_non_empty": 1059,
+    "nontrip_rows": 10,
+    "total_trips": 1049,
+    "tanpa_jam_rows": 370,
+    "outlier_rows": 0,
+    "valid_timed_rows": 679,
+    "date_min_all": "2025-01-01",
+    "date_max_all": "2025-12-31",
+    "date_min_valid": "2025-05-01",
+    "date_max_valid": "2025-12-31"
+  },
+  "kapal_categories": [
+    "KMP. ACEH HEBAT 1",
+    "KMP. ACEH HEBAT 3",
+    "KMP. TELUK SINABANG"
+  ],
+  "lintasan_categories": [
+    "CALANG - SINABANG",
+    "LABUHAN HAJI - SINABANG",
+    "MEULABOH - SINABANG",
+    "PULAU BANYAK - SINABANG",
+    "PULAU BANYAK - SINGKIL",
+    "SINABANG - CALANG",
+    "SINABANG - LABUHAN HAJI",
+    "SINABANG - MEULABOH",
+    "SINABANG - PULAU BANYAK",
+    "SINABANG - SINGKIL",
+    "SINGKIL - PULAU BANYAK",
+    "SINGKIL - SINABANG"
+  ],
+  "num_cols": [
+    "HARI_MINGGU",
+    "BULAN_NUM",
+    "HARI_BULAN",
+    "IS_WEEKEND",
+    "JB_H",
+    "SIN_JAM",
+    "COS_JAM",
+    "ADA_GANGGUAN",
+    "CUACA_BURUK",
+    "INAPORTNET",
+    "SPB",
+    "MUATAN"
+  ],
+  "num_scaler_min": [
+    0.0,
+    -0.8333333333333333,
+    -0.03333333333333333,
+    0.0,
+    -0.012884753042233358,
+    0.5029266532949286,
+    0.5005337987529533,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "num_scaler_scale": [
+    0.16666666666666666,
+    0.16666666666666666,
+    0.03333333333333333,
+    1.0,
+    0.04294917680744453,
+    0.5029266532949286,
+    0.5010106498767655,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "y_scaler_min": [
+    -0.18987341772151906
+  ],
+  "y_scaler_scale": [
+    0.06329113924050635
+  ]
+}

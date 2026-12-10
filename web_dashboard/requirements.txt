@@ -1,8 +1,7 @@
-# Dependensi Utama Web Dashboard Analisis & Prediksi Kapal Singkil
-streamlit>=1.30.0
+streamlit>=1.35.0
 pandas>=2.0.0
 numpy>=1.24.0
-plotly>=5.15.0
+plotly>=5.18.0
 openpyxl>=3.1.0
-scikit-learn>=1.2.0
-
+scikit-learn>=1.3.0
+# torch>=2.0.0  # Opsional: hanya diperlukan jika ingin melatih ulang model lewat train_gru.py
